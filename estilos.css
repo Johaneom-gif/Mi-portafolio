@@ -541,4 +541,8 @@ footer p:first-of-type {
     .lateral img {
         border-width: 3px;
     }
+   .lateral img {
+    object-position: center top;
+    }
+}
 }
