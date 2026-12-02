@@ -1,6 +1,6 @@
-/* ========================================
-   VARIABLES CSS: PALETA DE COLORES
-======================================== */
+/* =====================================================
+   VARIABLES CSS: */
+
 :root {
     --color-fondo: #17152C;
     --color-principal: #242044;
@@ -16,18 +16,23 @@
     --brillo-verde: rgba(6, 214, 160, 0.15);
 }
 
-/* COLORES GENERALES */
-
+/* Hace que los desplazamientos dentro de la pagina sean suaves,*/
 html {
     scroll-behavior: smooth;
 }
 
 body {
+    
     background-color: var(--color-fondo);
+
+    /* Agrego dos brillos de colores en diferentes*/
     background-image:
         radial-gradient(circle at 0% 0%, var(--brillo-coral), transparent 40%),
         radial-gradient(circle at 100% 100%, var(--brillo-verde), transparent 40%);
+
+    /* Mantiene el fondo fijo mientras se desplaza la pagina. */
     background-attachment: fixed;
+
     color: var(--color-texto);
     margin: 0;
     padding: 20px;
@@ -37,6 +42,7 @@ body {
     font-style: normal;
 }
 
+/* Limito el ancho de las partes principales para que*/
 main,
 header,
 footer {
@@ -46,8 +52,7 @@ footer {
     box-sizing: border-box;
 }
 
-
-/* ENCABEZADO */
+/* ENCABEZADO Y PRESENTACIÓN */
 
 header {
     background-color: var(--color-principal);
@@ -56,6 +61,7 @@ header {
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 }
 
+/* Utilizo Flexbox para organizar el texto y la fotografia */
 .encabezado {
     display: flex;
     flex-direction: row;
@@ -90,14 +96,17 @@ header {
 }
 
 
-/* FOTOGRAFIA */
+/* FOTOGRAFIA PRINCIPAL*/
 
+/* La imagen ocupa una parte del espacio disponible
+   dentro del contenedor Flexbox. */
 .presentacion-imagen {
     flex: 1;
     max-width: 340px;
 }
 
 .presentacion-imagen img {
+    /* Evita espacios sobrantes debajo de la imagen. */
     display: block;
     width: 100%;
     border-radius: 15px;
@@ -105,8 +114,9 @@ header {
 }
 
 
-/* MENÚ */
+/* MENU DE NAVEGACION*/
 
+/* Organizo las opciones del menu utilizando Flexbox.*/
 nav ul {
     list-style: none;
     padding: 0;
@@ -119,6 +129,7 @@ nav ul {
     gap: 15px;
 }
 
+/* Personalize los enlaces para que parezcan botones. */
 nav a {
     display: block;
     color: var(--color-texto);
@@ -129,14 +140,15 @@ nav a {
     transition: 0.3s;
 }
 
+/* Efecto que se activa cuando el usuario pasa el cursor */
 nav a:hover {
     background-color: var(--color-coral);
     transform: translateY(-3px);
 }
 
 
-/* CONTENIDO EN DOS COLUMNAS */
-
+/* DISTRIBUCION GENERAL DEL CONTENIDO*/
+/* Utilizo CSS Grid para dividir el contenido principal en dos columnas del mismo tamaño. */
 main {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -145,7 +157,7 @@ main {
     margin-bottom: 20px;
 }
 
-/* Estas ocupan todo el ancho; Formación y Habilidades quedan lado a lado */
+/* Estas secciones ocupan las dos columnas completas*/
 #presentacion,
 #proyectos,
 #objetivos {
@@ -153,7 +165,7 @@ main {
 }
 
 
-/* SECCIONES */
+/* ESTILOS GENERALES DE LAS SECCIONES */
 
 section {
     background-color: var(--color-principal);
@@ -163,8 +175,6 @@ section {
     border: 5px solid var(--color-secundario);
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 }
-
-/* Título de cada sección */
 section h2 {
     color: var(--color-amarillo);
     margin-top: 0;
@@ -173,7 +183,8 @@ section h2 {
     display: inline-block;
 }
 
-/* Cada article es una tarjeta dentro de la sección */
+/* Cada artículo funciona como una tarjeta que contiene
+   información dentro de las diferentes secciones. */
 section article {
     background-color: var(--color-tarjeta);
     padding: 25px;
@@ -193,19 +204,24 @@ section article p {
     font-size: 17px;
 }
 
+/* Resalto las palabras importantes utilizando strong. */
 section article strong {
     color: var(--color-amarillo);
 }
 
 
-/* FORMACIÓN Y HABILIDADES: tarjetas de la misma altura */
+/* FORMACIÓN Y HABILIDADES */
 
+/* Organizo el contenido interno de estas dos secciones
+   en dirección vertical mediante Flexbox. */
 #formacion,
 #habilidades {
     display: flex;
     flex-direction: column;
 }
 
+/* Alineo los títulos al inicio para que no se estiren
+   ocupando todo el ancho del contenedor. */
 #formacion h2,
 #habilidades h2 {
     align-self: flex-start;
@@ -217,7 +233,7 @@ section article strong {
 }
 
 
-/* SOBRE MÍ */
+/* SECCIÓN SOBRE MÍ: PERFIL PERSONAL*/
 
 .perfil {
     display: flex;
@@ -241,6 +257,7 @@ section article strong {
     margin: 15px 0;
 }
 
+/* Configuro la fotografía para que se adapte al espacio */
 .foto-perfil {
     flex: 1;
     width: 100%;
@@ -252,8 +269,7 @@ section article strong {
 }
 
 
-/* FORMACIÓN */
-
+/* SECCIÓN DE FORMACIÓN*/
 .datos {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -261,6 +277,7 @@ section article strong {
     margin: 15px 0;
 }
 
+/* Cada párrafo de esta sección tiene apariencia de tarjeta. */
 .datos p {
     background-color: var(--color-secundario);
     padding: 12px 15px;
@@ -269,8 +286,7 @@ section article strong {
 }
 
 
-/* HABILIDADES */
-
+/* SECCIÓN DE HABILIDADES*/
 #habilidades ul {
     list-style: none;
     padding: 0;
@@ -280,6 +296,7 @@ section article strong {
     margin: 15px 0 25px;
 }
 
+/* Personalizo cada habilidad como una pequeña tarjeta. */
 #habilidades ul li {
     background-color: var(--color-secundario);
     border-left: 4px solid var(--color-verde);
@@ -287,6 +304,7 @@ section article strong {
     border-radius: 10px;
 }
 
+/* Ajusto la separación de la lista ordenada. */
 #habilidades ol {
     padding-left: 25px;
 }
@@ -302,24 +320,28 @@ section article strong {
 }
 
 
-/* PROYECTOS */
-
+/* SECCIÓN DE PROYECTOS */
 #proyectos {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
+/* El título ocupa todo el ancho de la sección
+   y queda alineado al inicio. */
 #proyectos h2 {
     grid-column: 1 / -1;
     justify-self: start;
 }
 
+/* Quito el margen superior de las tarjetas y preparo
+   una transición para el efecto al pasar el cursor. */
 #proyectos article {
     margin-top: 0;
     transition: 0.3s;
 }
-
+/* Al pasar el cursor, la tarjeta se eleva un poco
+   y aumenta su sombra para destacarse. */
 #proyectos article:hover {
     transform: translateY(-5px);
     box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
@@ -333,20 +355,17 @@ section article strong {
     border-radius: 10px;
     margin-bottom: 10px;
 }
+/* SECCIÓN DE OBJETIVOS*/
 
-
-/* OBJETIVOS */
-
+/* Organizo los objetivos en dos columnas utilizando Grid. */
 #objetivos article {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px 30px;
 }
-
 #objetivos article h3 {
     grid-column: 1 / -1;
 }
-
 #objetivos article p {
     border-left: 4px solid var(--color-coral);
     padding-left: 15px;
@@ -355,8 +374,9 @@ section article strong {
 }
 
 
-/* CONTACTO (PIE DE PÁGINA) */
+/* CONTACTO: PIE DE PÁGINA*/
 
+/* Personalizo el pie de página y centro su contenido. */
 footer {
     background-color: var(--color-principal);
     padding: 30px;
@@ -374,18 +394,20 @@ footer p {
     margin: 8px 0;
     line-height: 1.6;
 }
-
 footer p:first-of-type {
     color: var(--color-verde);
 }
 
 
-/* BARRAS LATERALES CON FOTOS */
+/* BARRAS LATERALES CON FOTOGRAFÍAS*/
 
+/* Por defecto las barras laterales permanecen ocultas.
+   Se muestran dependiendo del tamaño de la pantalla. */
 .lateral {
     display: none;
 }
 
+/* Ajustes para las imágenes de las barras laterales. */
 .lateral img {
     width: 100%;
     height: 100%;
@@ -396,27 +418,35 @@ footer p:first-of-type {
     transition: opacity 0.6s;
 }
 
-/* COMPUTADORES GRANDES: fotografías a los lados */
+
+/* RESPONSIVE: COMPUTADORES GRANDES*/
+
 @media (min-width: 1500px) {
 
     .lateral {
         display: block;
+
+        /* fixed mantiene las barras en la misma posición
+           de la pantalla incluso cuando se hace scroll. */
         position: fixed;
         top: 20px;
         bottom: 20px;
+
+        /* Calculo el ancho disponible a los lados
+           teniendo en cuenta el ancho máximo del contenido. */
         width: calc((100vw - 1200px) / 2 - 40px);
     }
-
     .izquierda {
         left: 15px;
     }
-
     .derecha {
         right: 15px;
     }
 }
 
-/* TABLETS Y PANTALLAS MEDIANAS: fotografías en franjas */
+
+/* RESPONSIVE: TABLETS Y PANTALLAS MEDIANAS*/
+
 @media (max-width: 1499px) {
 
     .lateral {
@@ -428,71 +458,69 @@ footer p:first-of-type {
     }
 }
 
-/* TABLETS: ajustar espacios y tamaños */
-@media (min-width: 801px) and (max-width: 1100px) {
+/* RESPONSIVE: TABLETS Estos cambios se aplican entre 801px y 1100px.*/
 
+@media (min-width: 801px) and (max-width: 1100px) {
     body {
         padding: 15px;
     }
-
     .encabezado {
         gap: 20px;
         padding: 15px;
     }
-
     .presentacion-texto h1 {
         font-size: 36px;
     }
-
     .presentacion-texto p {
         font-size: 16px;
     }
-
     nav ul {
         gap: 10px;
     }
-
     nav a {
         padding: 9px 12px;
     }
-
     section {
         padding: 20px;
     }
-
     .perfil {
         gap: 20px;
     }
-
     .perfil-texto p {
         font-size: 17px;
     }
-
     .foto-perfil {
         max-width: 250px;
     }
-
     #proyectos img {
         height: 180px;
     }
 
+    /* En este rango los objetivos pasan a una sola columna
+       para aprovechar mejor el espacio disponible. */
     #objetivos article {
         grid-template-columns: 1fr;
     }
 }
 
-/* CELULARES Y TABLETS PEQUEÑAS */
+
+/* RESPONSIVE: CELULARES Y TABLETS PEQUEÑAS */
+
 @media (max-width: 800px) {
 
+    /* El contenido principal pasa de dos columnas
+       a una sola columna. */
     main {
         grid-template-columns: 1fr;
     }
 
+    /* El encabezado cambia a dirección vertical. */
     .encabezado {
         flex-direction: column;
         padding: 10px;
     }
 
+    /* Centro el texto de la presentación. */
     .presentacion-texto {
         text-align: center;
     }
@@ -505,10 +533,13 @@ footer p:first-of-type {
         max-width: 280px;
     }
 
+    /* Centro las opciones del menú. */
     nav ul {
         justify-content: center;
     }
 
+    /* La información del perfil también pasa
+       de horizontal a vertical. */
     .perfil {
         flex-direction: column;
     }
@@ -516,23 +547,21 @@ footer p:first-of-type {
     .perfil-texto p {
         font-size: 17px;
     }
-
     .foto-perfil {
         margin: 0 auto;
     }
-
     .datos {
         grid-template-columns: 1fr;
     }
-
     #proyectos {
         grid-template-columns: 1fr;
     }
-
     #objetivos article {
         grid-template-columns: 1fr;
     }
 
+    /* Reduzco la altura y los márgenes de las barras
+       laterales para adaptarlas a las pantallas pequeñas. */
     .lateral {
         height: 110px;
         margin: 12px auto;
@@ -541,8 +570,5 @@ footer p:first-of-type {
     .lateral img {
         border-width: 3px;
     }
-   .lateral img {
-    object-position: center top;
-    }
 }
-}
+
