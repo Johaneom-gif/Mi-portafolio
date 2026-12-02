@@ -1,3 +1,4 @@
+
 /* =====================================================
    VARIABLES CSS: */
 
@@ -115,6 +116,29 @@ header {
 
 
 /* MENU DE NAVEGACION*/
+
+/* Botón hamburguesa: permanece oculto en pantallas grandes. */
+.menu-toggle {
+    display: none;
+    background-color: var(--color-secundario);
+    border: none;
+    border-radius: 10px;
+    width: 45px;
+    height: 42px;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Creo las tres líneas que forman el icono hamburguesa. */
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-texto);
+    border-radius: 5px;
+}
 
 /* Organizo las opciones del menu utilizando Flexbox.*/
 nav ul {
@@ -533,9 +557,29 @@ footer p:first-of-type {
         max-width: 280px;
     }
 
-    /* Centro las opciones del menú. */
+    /* MENÚ HAMBURGUESA: solo aparece en pantallas pequeñas. */
+    .menu-toggle {
+        display: flex;
+        margin: 15px auto 0;
+    }
+
+    /* Oculto las opciones del menú hasta que se active el botón. */
     nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
         justify-content: center;
+        gap: 10px;
+        margin: 15px 0 0;
+    }
+
+    /* Muestro las opciones cuando JavaScript agrega esta clase. */
+    nav ul.menu-abierto {
+        display: flex;
+    }
+
+    nav a {
+        text-align: center;
     }
 
     /* La información del perfil también pasa
@@ -571,4 +615,3 @@ footer p:first-of-type {
         border-width: 3px;
     }
 }
-
