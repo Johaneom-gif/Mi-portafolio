@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -11,7 +12,8 @@
 
   <body>
     <!-- ENCABEZADO PRINCIPAL -->
-         <!-- BARRAS LATERALES CON FOTOS -->
+
+    <!-- BARRAS LATERALES CON FOTOS -->
     <aside class="lateral izquierda">
       <img id="foto-izq" src="johan.jpg.jpg" alt="Foto de Johan" />
     </aside>
@@ -37,8 +39,24 @@
             desarrollo de software.
           </p>
 
+          <!-- MENÚ DE NAVEGACIÓN -->
           <nav>
-            <ul>
+            <!-- Botón hamburguesa para dispositivos móviles -->
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="menu-principal"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <!-- Opciones de navegación -->
+            <ul id="menu-principal">
               <li><a href="#presentacion">Presentación</a></li>
               <li><a href="#formacion">Formación</a></li>
               <li><a href="#habilidades">Habilidades</a></li>
@@ -205,6 +223,8 @@
 
       <p>2026 - Mi portafolio personal</p>
     </footer>
-  <script src="script.js"></script>
+
+    <!-- ARCHIVO JAVASCRIPT -->
+    <script src="script.js"></script>
   </body>
 </html>
